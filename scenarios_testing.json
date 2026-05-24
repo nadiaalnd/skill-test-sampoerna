@@ -1,0 +1,533 @@
+[
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-001",
+        "type": "Negative",
+        "title": "Login with empty username",
+        "precondition": "Browser is open at login page. No active session.",
+        "scenario": "Leave username field empty. Enter secret_sauce in password. Click 'Login'.",
+        "expected_result": "Error shown: \"Username is required\". Login blocked. Both fields highlighted with error state (red border + icon)."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-002",
+        "type": "Negative",
+        "title": "Login with empty password",
+        "precondition": "Browser is open at login page. No active session.",
+        "scenario": "Enter standard_user in username. Leave password empty. Click 'Login'.",
+        "expected_result": "Error shown: \"Password is required\". Login blocked. Both fields highlighted with error state."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-003",
+        "type": "Negative",
+        "title": "Login with wrong password",
+        "precondition": "Browser is open at login page. No active session.",
+        "scenario": "Enter standard_user as username and wrongpass as password. Click 'Login'.",
+        "expected_result": "Error shown: \"Username and password do not match any user in this service\". Login blocked."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-004",
+        "type": "Negative",
+        "title": "Login with wrong username and wrong password",
+        "precondition": "Browser is open at login page. No active session.",
+        "scenario": "Enter invalid_user as username and invalid_pass as password. Click 'Login'.",
+        "expected_result": "Error shown: \"Username and password do not match any user in this service\". Login blocked."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-005",
+        "type": "Edge Case",
+        "title": "Direct URL access without session",
+        "precondition": "No active session. Browser is open.",
+        "scenario": "Navigate directly to https://www.saucedemo.com/inventory.html without logging in.",
+        "expected_result": "User is redirected to login page. Error shown: \"You can only access '/inventory.html' when you are logged in.\""
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-006",
+        "type": "Positive",
+        "title": "Login with problem_user",
+        "precondition": "Browser is open at login page. No active session.",
+        "scenario": "Enter username problem_user and password secret_sauce. Click 'Login'.",
+        "expected_result": "User is redirected to /inventory.html. Page title shows \"Products\". URL does not contain login path."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-007",
+        "type": "Edge Case",
+        "title": "problem_user — product images are broken",
+        "precondition": "User is logged in as problem_user. On inventory page /inventory.html.",
+        "scenario": "Inspect all 6 product image src attributes and verify image load status.",
+        "expected_result": "All 6 product images resolve to the same incorrect dog image. Actual product-specific images are NOT displayed. Assert img src values are all identical."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-008",
+        "type": "Edge Case",
+        "title": "problem_user — sort dropdown non-functional",
+        "precondition": "User is logged in as problem_user. On inventory page.",
+        "scenario": "Click sort dropdown. Select Name (Z to A). Then select Price (High to Low). Then select Price (Low to High).",
+        "expected_result": "Product order does NOT change after any sort selection. Sort is non-functional for this user. Assert that product name order after each sort equals the original order before sorting."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-009",
+        "type": "Positive",
+        "title": "Logout — problem_user via hamburger menu",
+        "precondition": "User is logged in as problem_user. Inventory page is visible.",
+        "scenario": "Click hamburger menu (☰ top-left). Click 'Logout'.",
+        "expected_result": "User is redirected to login page. Session is cleared. Navigating back to /inventory.html redirects to login page."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-010",
+        "type": "Edge Case",
+        "title": "Login with performance_glitch_user",
+        "precondition": "Browser is open at login page. No active session.",
+        "scenario": "Enter performance_glitch_user and password secret_sauce. Click 'Login'. Measure time from button click to inventory page fully loaded.",
+        "expected_result": "Login succeeds. Inventory page loads at /inventory.html. Load time is significantly longer (>3 seconds) compared to standard_user. Assert final URL and page title are correct."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-011",
+        "type": "Positive",
+        "title": "Logout — performance_glitch_user via hamburger menu",
+        "precondition": "User is logged in as performance_glitch_user. Inventory page is visible.",
+        "scenario": "Click hamburger menu (☰). Click 'Logout'.",
+        "expected_result": "User is redirected to login page. Session is cleared. Navigating back to /inventory.html redirects to login page."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-012",
+        "type": "Positive",
+        "title": "Login with error_user",
+        "precondition": "Browser is open at login page. No active session.",
+        "scenario": "Enter username error_user and password secret_sauce. Click 'Login'.",
+        "expected_result": "User is redirected to /inventory.html. Page title shows \"Products\". URL does not contain login path."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-013",
+        "type": "Edge Case",
+        "title": "error_user — add to cart error behavior",
+        "precondition": "User is logged in as error_user. On inventory page.",
+        "scenario": "Attempt to click 'Add to cart' on 'Sauce Labs Backpack'.",
+        "expected_result": "Button fails to toggle to 'Remove' or behaves unexpectedly. Cart badge does not update. Assert button state remains 'Add to cart' and cart badge stays at 0. Assert for any JS console errors."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-014",
+        "type": "Positive",
+        "title": "Logout — error_user via hamburger menu",
+        "precondition": "User is logged in as error_user. Inventory page is visible.",
+        "scenario": "Click hamburger menu (☰). Click 'Logout'.",
+        "expected_result": "User is redirected to login page. Session is cleared. Navigating back to /inventory.html redirects to login page."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-015",
+        "type": "Positive",
+        "title": "Login with visual_user",
+        "precondition": "Browser is open at login page. No active session.",
+        "scenario": "Enter username visual_user and password secret_sauce. Click 'Login'.",
+        "expected_result": "User is redirected to /inventory.html. Page title shows \"Products\". URL does not contain login path."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-016",
+        "type": "Edge Case",
+        "title": "visual_user — layout visual regression check",
+        "precondition": "User is logged in as visual_user. On inventory page.",
+        "scenario": "Capture full-page screenshot of inventory page. Compare against baseline screenshot taken with standard_user.",
+        "expected_result": "Visual differences are detected (e.g., misaligned buttons, incorrect colors, layout shifts). Playwright visual diff highlights all deviations. Differences are flagged in Allure report."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-017",
+        "type": "Positive",
+        "title": "Logout — visual_user via hamburger menu",
+        "precondition": "User is logged in as visual_user. Inventory page is visible.",
+        "scenario": "Click hamburger menu (☰). Click 'Logout'.",
+        "expected_result": "User is redirected to login page. Session is cleared. Navigating back to /inventory.html redirects to login page."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-018",
+        "type": "Negative",
+        "title": "Login with locked_out_user",
+        "precondition": "Browser is open at login page. No active session.",
+        "scenario": "Enter username locked_out_user and password secret_sauce. Click 'Login'.",
+        "expected_result": "Error banner shown: \"Sorry, this user has been locked out.\" User remains on login page. No redirect occurs."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-019",
+        "type": "Edge Case",
+        "title": "Error message dismiss (X button)",
+        "precondition": "Login page is open. An error message is visible (triggered by prior failed login attempt).",
+        "scenario": "Click the × (close) button on the error banner.",
+        "expected_result": "Error message is dismissed and hidden. Input fields return to normal state (red border and error icon removed)."
+    },
+    {
+        "module": "MODULE 1 AUTHENTICATION",
+        "tc_id": "AUTH-020",
+        "type": "Positive",
+        "title": "Login with valid standard_user credentials",
+        "precondition": "Browser is open at https://www.saucedemo.com/. No active session.",
+        "scenario": "Enter username standard_user and password secret_sauce. Click 'Login'.",
+        "expected_result": "User is redirected to /inventory.html. Page title shows \"Products\". URL does not contain login path."
+    },
+    {
+        "module": "MODULE 2 INVENTORY / PRODUCT LIST",
+        "tc_id": "INV-001",
+        "type": "Positive",
+        "title": "Inventory page displays 6 products",
+        "precondition": "User is logged in as standard_user. On /inventory.html.",
+        "scenario": "Observe the product grid on inventory page. Count all product cards rendered.",
+        "expected_result": "Exactly 6 product cards are displayed. Each card shows: product image, name, description, price, and 'Add to cart' button."
+    },
+    {
+        "module": "MODULE 2 INVENTORY / PRODUCT LIST",
+        "tc_id": "INV-002",
+        "type": "Positive",
+        "title": "Sort products by Name (A to Z)",
+        "precondition": "User is logged in as standard_user. On inventory page.",
+        "scenario": "Click the sort dropdown. Select 'Name (A to Z)'.",
+        "expected_result": "Products sorted alphabetically ascending. First product is 'Sauce Labs Backpack'. Last product is 'Test.allTheThings() T-Shirt (Red)'. Assert first and last product names."
+    },
+    {
+        "module": "MODULE 2 INVENTORY / PRODUCT LIST",
+        "tc_id": "INV-003",
+        "type": "Positive",
+        "title": "Sort products by Name (Z to A)",
+        "precondition": "User is logged in as standard_user. On inventory page.",
+        "scenario": "Click the sort dropdown. Select 'Name (Z to A)'.",
+        "expected_result": "Products sorted alphabetically descending. First product is 'Test.allTheThings() T-Shirt (Red)'. Last product is 'Sauce Labs Backpack'. Assert first and last product names."
+    },
+    {
+        "module": "MODULE 2 INVENTORY / PRODUCT LIST",
+        "tc_id": "INV-004",
+        "type": "Positive",
+        "title": "Sort products by Price (Low to High)",
+        "precondition": "User is logged in as standard_user. On inventory page.",
+        "scenario": "Click the sort dropdown. Select 'Price (low to high)'.",
+        "expected_result": "Products sorted by ascending price. Product at position 1 has the lowest price ($7.99). Assert all prices increase sequentially from top to bottom."
+    },
+    {
+        "module": "MODULE 2 INVENTORY / PRODUCT LIST",
+        "tc_id": "INV-005",
+        "type": "Positive",
+        "title": "Sort products by Price (High to Low)",
+        "precondition": "User is logged in as standard_user. On inventory page.",
+        "scenario": "Click the sort dropdown. Select 'Price (high to low)'.",
+        "expected_result": "Products sorted by descending price. Product at position 1 has the highest price ($49.99). Assert all prices decrease sequentially from top to bottom."
+    },
+    {
+        "module": "MODULE 2 INVENTORY / PRODUCT LIST",
+        "tc_id": "INV-006",
+        "type": "Positive",
+        "title": "Add single product to cart from inventory",
+        "precondition": "User is logged in as standard_user. On inventory page. Cart badge is not visible (0 items).",
+        "scenario": "Click 'Add to cart' on 'Sauce Labs Backpack'.",
+        "expected_result": "Add to cart' button changes to 'Remove'. Cart badge in header appears and shows '1'."
+    },
+    {
+        "module": "MODULE 2 INVENTORY / PRODUCT LIST",
+        "tc_id": "INV-007",
+        "type": "Positive",
+        "title": "Remove product from cart via inventory page",
+        "precondition": "User is logged in as standard_user. 'Sauce Labs Backpack' has been added to cart. 'Remove' button is visible on inventory page.",
+        "scenario": "Click 'Remove' on 'Sauce Labs Backpack'.",
+        "expected_result": "Button reverts to 'Add to cart'. Cart badge decreases by 1. If cart reaches 0, badge disappears entirely."
+    },
+    {
+        "module": "MODULE 3 PRODUCT DETAIL PAGE",
+        "tc_id": "PDP-001",
+        "type": "Positive",
+        "title": "Navigate to product detail from inventory",
+        "precondition": "User is logged in as standard_user. On inventory page /inventory.html.",
+        "scenario": "Click on the product name text link 'Sauce Labs Backpack'.",
+        "expected_result": "User is navigated to product detail page /inventory-item.html?id=4. Product name, description, price, and image are all displayed."
+    },
+    {
+        "module": "MODULE 3 PRODUCT DETAIL PAGE",
+        "tc_id": "PDP-002",
+        "type": "Positive",
+        "title": "Product detail page shows correct information",
+        "precondition": "User is logged in as standard_user. On product detail page for 'Sauce Labs Backpack'.",
+        "scenario": "Observe all elements on the detail page.",
+        "expected_result": "Page shows: product name \"Sauce Labs Backpack\", full description text, price $29.99, product image, 'Add to cart' button, and 'Back to products' link."
+    },
+    {
+        "module": "MODULE 3 PRODUCT DETAIL PAGE",
+        "tc_id": "PDP-003",
+        "type": "Positive",
+        "title": "Add product to cart from detail page",
+        "precondition": "User is logged in as standard_user. On product detail page for 'Sauce Labs Backpack'. Cart badge = 0 (no items).",
+        "scenario": "Click 'Add to cart' on product detail page.",
+        "expected_result": "Button changes to 'Remove'. Cart badge in header appears and shows '1'."
+    },
+    {
+        "module": "MODULE 3 PRODUCT DETAIL PAGE",
+        "tc_id": "PDP-004",
+        "type": "Positive",
+        "title": "Remove product from cart on detail page",
+        "precondition": "User is logged in as standard_user. Product 'Sauce Labs Backpack' has been added to cart from detail page. 'Remove' button is visible.",
+        "scenario": "Click 'Remove' on product detail page.",
+        "expected_result": "Button reverts to 'Add to cart'. Cart badge decreases by 1 or disappears if cart is now empty."
+    },
+    {
+        "module": "MODULE 3 PRODUCT DETAIL PAGE",
+        "tc_id": "PDP-005",
+        "type": "Positive",
+        "title": "Back to products navigation",
+        "precondition": "User is logged in as standard_user. On product detail page for 'Sauce Labs Backpack'.",
+        "scenario": "Click 'Back to products' button/link.",
+        "expected_result": "User is navigated back to inventory page /inventory.html. All 6 products are displayed."
+    },
+    {
+        "module": "MODULE 3 PRODUCT DETAIL PAGE",
+        "tc_id": "PDP-006",
+        "type": "Edge Case",
+        "title": "Navigate to detail page via direct URL",
+        "precondition": "User is logged in as standard_user. Active session exists.",
+        "scenario": "Navigate directly to https://www.saucedemo.com/inventory-item.html?id=4 via browser URL bar.",
+        "expected_result": "Product detail page for 'Sauce Labs Backpack' loads correctly. Product name, image, price $29.99, and description are all visible."
+    },
+    {
+        "module": "MODULE 4 SHOPPING CART",
+        "tc_id": "CART-001",
+        "type": "Edge Case",
+        "title": "Open empty cart",
+        "precondition": "User is logged in as standard_user. Cart is empty (badge not visible).",
+        "scenario": "Click cart icon (🛒) in the header.",
+        "expected_result": "Cart page /cart.html opens. No items are listed. Empty state is shown. 'Continue Shopping' and 'Checkout' buttons are visible."
+    },
+    {
+        "module": "MODULE 4 SHOPPING CART",
+        "tc_id": "CART-002",
+        "type": "Positive",
+        "title": "Back to inventory from empty cart",
+        "precondition": "User is logged in as standard_user. On cart page /cart.html. Cart is empty.",
+        "scenario": "Click 'Continue Shopping' button.",
+        "expected_result": "User is navigated back to /inventory.html. All 6 products are displayed. Cart badge remains absent (0 items)."
+    },
+    {
+        "module": "MODULE 4 SHOPPING CART",
+        "tc_id": "CART-003",
+        "type": "Positive",
+        "title": "Add single product to cart from inventory",
+        "precondition": "User is logged in as standard_user. On inventory page. Cart badge is not visible.",
+        "scenario": "Click 'Add to cart' on 'Sauce Labs Backpack'.",
+        "expected_result": "Add to cart' button changes to 'Remove'. Cart badge shows '1'."
+    },
+    {
+        "module": "MODULE 4 SHOPPING CART",
+        "tc_id": "CART-004",
+        "type": "Positive",
+        "title": "Continue shopping from cart",
+        "precondition": "User is logged in as standard_user. Cart has 1 item (Backpack). On cart page.",
+        "scenario": "Click 'Continue Shopping' button.",
+        "expected_result": "User is navigated back to /inventory.html. Cart badge still shows '1'. Previously added item remains in cart."
+    },
+    {
+        "module": "MODULE 4 SHOPPING CART",
+        "tc_id": "CART-005",
+        "type": "Positive",
+        "title": "Add multiple products to cart",
+        "precondition": "User is logged in as standard_user. On inventory page. Cart currently has 1 item (Backpack).",
+        "scenario": "Click 'Add to cart' on 'Sauce Labs Bolt T-Shirt' and 'Sauce Labs Onesie'.",
+        "expected_result": "Cart badge updates to '3'. Both new 'Add to cart' buttons change to 'Remove'. Backpack still shows 'Remove'."
+    },
+    {
+        "module": "MODULE 4 SHOPPING CART",
+        "tc_id": "CART-006",
+        "type": "Edge Case",
+        "title": "Cart count persists across page navigation",
+        "precondition": "User is logged in as standard_user. Cart has 3 items. Cart badge shows '3'. User is on inventory page.",
+        "scenario": "Navigate to product detail page of any item, then click 'Back to products', then click cart icon.",
+        "expected_result": "Cart badge consistently shows '3' on all pages during navigation. Cart page shows all 3 correct items unchanged."
+    },
+    {
+        "module": "MODULE 4 SHOPPING CART",
+        "tc_id": "CART-007",
+        "type": "Edge Case",
+        "title": "Cart badge persists after page refresh",
+        "precondition": "User is logged in as standard_user. Cart has 3 items. Cart badge shows '3'.",
+        "scenario": "Refresh the browser page (F5 / Ctrl+R).",
+        "expected_result": "Cart badge still shows '3' after reload. All 3 items remain in cart. Session is preserved."
+    },
+    {
+        "module": "MODULE 4 SHOPPING CART",
+        "tc_id": "CART-008",
+        "type": "Positive",
+        "title": "Cart page shows correct items",
+        "precondition": "User is logged in as standard_user. Backpack, Bolt T-Shirt, and Onesie (3 items) have been added to cart.",
+        "scenario": "Click cart icon (🛒) in header.",
+        "expected_result": "Cart page shows all 3 items with correct name, description, quantity (1 each), and individual price. 'Checkout' and 'Continue Shopping' buttons are visible."
+    },
+    {
+        "module": "MODULE 4 SHOPPING CART",
+        "tc_id": "CART-009",
+        "type": "Positive",
+        "title": "Remove items from cart page",
+        "precondition": "User is logged in as standard_user. Cart has 3 items (Backpack, Bolt T-Shirt, Onesie). Cart page is open.",
+        "scenario": "Click 'Remove' next to 'Sauce Labs Backpack'. Then click 'Remove' next to 'Sauce Labs Onesie'.",
+        "expected_result": "Both items are removed. Cart now shows 1 item (Bolt T-Shirt only). Cart badge in header updates from '3' to '1'."
+    },
+    {
+        "module": "MODULE 4 SHOPPING CART",
+        "tc_id": "CART-010",
+        "type": "Positive",
+        "title": "Proceed to checkout from cart",
+        "precondition": "User is logged in as standard_user. Cart has 1 item (Bolt T-Shirt). Cart page is open.",
+        "scenario": "Click 'Checkout' button.",
+        "expected_result": "User is navigated to /checkout-step-one.html. First Name, Last Name, and Zip Code input fields are visible."
+    },
+    {
+        "module": "MODULE 5 CHECKOUT FLOW",
+        "tc_id": "CHK-001",
+        "type": "Positive",
+        "title": "Cancel checkout step 1 and return to cart",
+        "precondition": "User is logged in as standard_user. On checkout step 1 page /checkout-step-one.html. Cart has 1 item.",
+        "scenario": "Click 'Cancel' button.",
+        "expected_result": "User is redirected back to /cart.html. Cart contents are preserved (1 item still visible). No order is placed."
+    },
+    {
+        "module": "MODULE 5 CHECKOUT FLOW",
+        "tc_id": "CHK-002",
+        "type": "Negative",
+        "title": "Checkout Step 1 — empty first name",
+        "precondition": "User is logged in as standard_user. On checkout step 1 page. Cart has 1 item.",
+        "scenario": "Leave First Name empty. Fill Last Name: Doe. Fill Zip: 12345. Click 'Continue'.",
+        "expected_result": "Error shown: \"First Name is required\". Navigation to step 2 is blocked. User remains on step 1."
+    },
+    {
+        "module": "MODULE 5 CHECKOUT FLOW",
+        "tc_id": "CHK-003",
+        "type": "Negative",
+        "title": "Checkout Step 1 — empty last name",
+        "precondition": "User is logged in as standard_user. On checkout step 1 page. Cart has 1 item.",
+        "scenario": "Fill First Name: John. Leave Last Name empty. Fill Zip: 12345. Click 'Continue'.",
+        "expected_result": "Error shown: \"Last Name is required\". Navigation to step 2 is blocked. User remains on step 1."
+    },
+    {
+        "module": "MODULE 5 CHECKOUT FLOW",
+        "tc_id": "CHK-004",
+        "type": "Negative",
+        "title": "Checkout Step 1 — empty zip code",
+        "precondition": "User is logged in as standard_user. On checkout step 1 page. Cart has 1 item.",
+        "scenario": "Fill First Name: John. Fill Last Name: Doe. Leave Zip empty. Click 'Continue'.",
+        "expected_result": "Error shown: \"Postal Code is required\". Navigation to step 2 is blocked. User remains on step 1."
+    },
+    {
+        "module": "MODULE 5 CHECKOUT FLOW",
+        "tc_id": "CHK-005",
+        "type": "Positive",
+        "title": "Complete checkout step 1 with valid data",
+        "precondition": "User is logged in as standard_user. Cart has 'Sauce Labs Bolt T-Shirt' ($15.99). On /checkout-step-one.html.",
+        "scenario": "Enter First Name: John, Last Name: Doe, Zip: 12345. Click 'Continue'.",
+        "expected_result": "User is navigated to /checkout-step-two.html (Order Overview). Item name, subtotal, tax, and total price are all correctly displayed."
+    },
+    {
+        "module": "MODULE 5 CHECKOUT FLOW",
+        "tc_id": "CHK-006",
+        "type": "Positive",
+        "title": "Checkout Step 2 — verify single item price calculation",
+        "precondition": "User is logged in as standard_user. Cart has 'Sauce Labs Bolt T-Shirt' ($15.99). On checkout step 2 overview page.",
+        "scenario": "Observe the price summary section. Assert all price values displayed.",
+        "expected_result": "Subtotal = $15.99. Tax = $1.28. Total = $17.27. Item name matches cart. All values are programmatically asserted."
+    },
+    {
+        "module": "MODULE 5 CHECKOUT FLOW",
+        "tc_id": "CHK-007",
+        "type": "Positive",
+        "title": "Cancel on checkout step 2 and return to inventory",
+        "precondition": "User is logged in as standard_user. On checkout step 2 overview page /checkout-step-two.html.",
+        "scenario": "Click 'Cancel' button.",
+        "expected_result": "User is redirected to /inventory.html. Cart items are preserved (badge still shows count). No order is placed."
+    },
+    {
+        "module": "MODULE 5 CHECKOUT FLOW",
+        "tc_id": "CHK-008",
+        "type": "Positive",
+        "title": "Add additional product to cart from inventory",
+        "precondition": "User is logged in as standard_user. On inventory page. Cart currently has 1 item (Bolt T-Shirt, badge shows '1').",
+        "scenario": "Click 'Add to cart' on 'Sauce Labs Backpack'.",
+        "expected_result": "Cart badge updates to '2'. 'Add to cart' on Backpack changes to 'Remove'."
+    },
+    {
+        "module": "MODULE 5 CHECKOUT FLOW",
+        "tc_id": "CHK-009",
+        "type": "Edge Case",
+        "title": "Checkout Step 2 — multiple items price sum validation",
+        "precondition": "User is logged in as standard_user. Cart has Backpack ($29.99) + Bolt T-Shirt ($15.99). Navigated through checkout step 1 with valid info. On checkout step 2 overview page.",
+        "scenario": "Observe price summary. Assert subtotal, tax, and total values programmatically.",
+        "expected_result": "Subtotal = $45.98. Tax = $3.68. Total = $49.66. Both product names are listed. All price values asserted against expected."
+    },
+    {
+        "module": "MODULE 5 CHECKOUT FLOW",
+        "tc_id": "CHK-010",
+        "type": "Positive",
+        "title": "Complete order and verify confirmation page",
+        "precondition": "User is logged in as standard_user. On checkout step 2 overview page. Cart has 2 items.",
+        "scenario": "Click 'Finish' button.",
+        "expected_result": "User is navigated to /checkout-complete.html. Success message shown: \"Thank you for your order!\". Pony Express delivery image is visible. 'Back Home' button is present."
+    },
+    {
+        "module": "MODULE 5 CHECKOUT FLOW",
+        "tc_id": "CHK-011",
+        "type": "Positive",
+        "title": "Back Home after order confirmation resets cart",
+        "precondition": "User is logged in as standard_user. Order has been completed. On /checkout-complete.html.",
+        "scenario": "Click 'Back Home' button.",
+        "expected_result": "User is redirected to /inventory.html. Cart badge is gone (0 items). Cart is empty. All 'Add to cart' buttons are reset."
+    },
+    {
+        "module": "MODULE 6 NAVIGATION & MENU",
+        "tc_id": "NAV-001",
+        "type": "Positive",
+        "title": "Hamburger menu opens and closes",
+        "precondition": "User is logged in as standard_user. On inventory page. Hamburger menu is closed.",
+        "scenario": "Click ☰ hamburger icon. Assert menu items visible. Then click × to close.",
+        "expected_result": "Menu opens showing 4 items: 'All Items', 'About', 'Logout', 'Reset App State'. Clicking × closes menu. Menu is no longer visible."
+    },
+    {
+        "module": "MODULE 6 NAVIGATION & MENU",
+        "tc_id": "NAV-002",
+        "type": "Positive",
+        "title": "Reset App State clears cart",
+        "precondition": "User is logged in as standard_user. Cart has 3 items. Cart badge shows '3'. On inventory page.",
+        "scenario": "Open hamburger menu (☰). Click 'Reset App State'.",
+        "expected_result": "Cart is cleared. Badge disappears. All 'Remove' buttons on inventory page revert to 'Add to cart'. Page state is fully reset."
+    },
+    {
+        "module": "MODULE 6 NAVIGATION & MENU",
+        "tc_id": "NAV-003",
+        "type": "Positive",
+        "title": "All Items' menu link navigates to inventory",
+        "precondition": "User is logged in as standard_user. User is currently on cart page /cart.html.",
+        "scenario": "Open hamburger menu (☰). Click 'All Items'.",
+        "expected_result": "User is navigated to /inventory.html. All 6 product cards are displayed correctly."
+    },
+    {
+        "module": "MODULE 6 NAVIGATION & MENU",
+        "tc_id": "NAV-004",
+        "type": "Positive",
+        "title": "About' link navigates to Sauce Labs site",
+        "precondition": "User is logged in as standard_user. On inventory page.",
+        "scenario": "Open hamburger menu (☰). Click 'About'.",
+        "expected_result": "User is redirected to https://saucelabs.com. Page loads Sauce Labs official website."
+    },
+    {
+        "module": "MODULE 6 NAVIGATION & MENU",
+        "tc_id": "NAV-005",
+        "type": "Edge Case",
+        "title": "Session auto-expiry after 10 minutes",
+        "precondition": "User is logged in as standard_user. Page has been left idle for 10+ minutes.",
+        "scenario": "After idle period, attempt to click any element or navigate to /inventory.html.",
+        "expected_result": "User is automatically logged out. Redirect to login page. Error shown when accessing protected routes. Session is fully invalidated."
+    }
+]

@@ -1,0 +1,27 @@
+{
+  "name": "qa-automation-test",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "clean": "node -e \"const fs = require('fs'); ['.features-gen', 'allure-results', 'allure-report', 'playwright-report', 'test-results'].forEach(p => fs.rmSync(p, { recursive: true, force: true }))\"",
+    "bddgen": "npx bddgen",
+    "test": "npx bddgen && npx playwright test",
+    "test:web": "npx bddgen && npx playwright test --project=chromium-desktop",
+    "report:generate": "npx allure generate allure-results --clean",
+    "report:open": "npx allure open allure-report",
+    "test:report": "npm run clean && npm run test:web && npm run report:generate && npm run report:open"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.8.0",
+    "@playwright/test": "1.44.0",
+    "allure-commandline": "^2.29.0",
+    "allure-playwright": "^2.15.1",
+    "playwright": "1.44.0",
+    "playwright-bdd": "7.3.0"
+  }
+}
