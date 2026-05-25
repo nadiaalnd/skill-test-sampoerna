@@ -33,11 +33,3 @@ Feature: Navigation and Menu
     Given I am logged in as "standard_user"
     When I open the hamburger menu and click "About"
     Then I should be on the Sauce Labs website
-
-  # NAV-005
-  @skip
-  Scenario: Session auto-expiry after 10 minutes
-    Given I am logged in as "standard_user"
-    When the session has been idle for 10 minutes
-    And I navigate directly to "/inventory.html"
-    Then I should be redirected to the login page

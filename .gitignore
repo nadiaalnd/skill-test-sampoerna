@@ -1,0 +1,14 @@
+node_modules/
+.features-gen/
+allure-results/
+allure-report/
+playwright-report/
+test-results/
+.env
+.idea
+
+# Playwright
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

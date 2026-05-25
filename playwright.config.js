@@ -13,10 +13,10 @@ export default defineConfig({
   expect: {
     timeout: 5000
   },
-  fullyParallel: true,
+  fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  workers: 1,
   reporter: [
     ['line'],
     ['allure-playwright', { 
@@ -34,11 +34,11 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium-desktop',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], headless: false },
     },
     {
       name: 'chrome-mobile',
-      use: { ...devices['Pixel 7'] },
+      use: { ...devices['Pixel 7'], headless: false },
     },
   ],
 });

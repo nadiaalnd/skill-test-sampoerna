@@ -33,7 +33,7 @@ qa-automation/
 │   │   ├── product_detail.feature# MODULE 3: Product Detail Page (6 TC)
 │   │   ├── cart.feature          # MODULE 4: Shopping Cart (10 TC)
 │   │   ├── checkout.feature      # MODULE 5: Checkout Flow (11 TC)
-│   │   └── navigation.feature    # MODULE 6: Navigation & Menu (5 TC)
+│   │   └── navigation.feature    # MODULE 6: Navigation & Menu (4 TC)
 │   │
 │   ├── pages/                    # Page Object Models (POM)
 │   │   ├── BasePage.js           # Base class (navigate, getTitle)
@@ -105,22 +105,6 @@ BasePage
 - **Locators dideklarasikan di constructor** menggunakan `data-test` attribute sebagai prioritas utama
 - **Satu method = satu aksi** (tidak ada logika assertion di dalam POM)
 - **Tidak ada komentar berlebihan** — nama method sudah cukup deskriptif
-
----
-
-## Test Scenarios
-
-| Modul | TC Count | File |
-|---|---|---|
-| MODULE 1 — Authentication | 20 | `auth.feature` |
-| MODULE 2 — Inventory / Product List | 7 | `inventory.feature` |
-| MODULE 3 — Product Detail Page | 6 | `product_detail.feature` |
-| MODULE 4 — Shopping Cart | 10 | `cart.feature` |
-| MODULE 5 — Checkout Flow | 11 | `checkout.feature` |
-| MODULE 6 — Navigation & Menu | 5 | `navigation.feature` |
-| **Total** | **59 aktif + 1 @skip** | |
-
-> `NAV-005` (session auto-expiry 10 menit) ditandai `@skip` karena tidak praktis diautomasi dengan real idle time.
 
 ---
 
